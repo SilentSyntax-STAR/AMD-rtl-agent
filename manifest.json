@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "track": "rtl",
+  "model": {
+    "name": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
+    "source": "https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
+    "revision": "d74895bbe5db4bec1e0024e7cc87d59c02d7631a",
+    "quantization": "GGUF GSQ-RCO IQ3_S (MTP head)",
+    "measured_vram_gb": 15.2,
+    "finetuned": false,
+    "finetune_weights_url": null,
+    "weights_file": "Swift-1.5-Qwen3.8-27B-GSQ-RCO-IQ3_S-mtp.gguf",
+    "weights_sha256": "9aecf1cd41b2cb2f32a74e0d889e33855ebef43b26f43b43feb5720239e677e5",
+    "weights_bytes": 12120016896,
+    "parameters_b": 27.3
+  },
+  "auxiliary_models": [],
+  "context": {
+    "max_model_len": 32768,
+    "max_output_tokens": 16384,
+    "rope_scaling": null
+  },
+  "generation": {
+    "reasoning_effort": "medium"
+  },
+  "serving": {
+    "backend": "llama.cpp llama-server (ROCm/HIP, RDNA Boosts r156)",
+    "version": "0.7.0-dev (build 16, commit 1d100cc)",
+    "start_command": "./serve/llama.sh",
+    "port": 8000
+  },
+  "endpoints": {
+    "solve": "./run.sh",
+    "baseline": "./run_baseline.sh",
+    "http_port": 7860
+  },
+  "agent": {
+    "max_rounds": 3,
+    "tools": [
+      "ports",
+      "parse",
+      "load_skill",
+      "diffpatch",
+      "shift_guard",
+      "interface_guard",
+      "lint",
+      "simulate"
+    ],
+    "skills": [
+      "rtl-combinational-vector-semantics",
+      "rtl-counter-and-recurrence-semantics",
+      "rtl-fsm-state-semantics",
+      "rtl-interface-and-legal-rtl",
+      "rtl-pipeline-and-multicycle-semantics",
+      "rtl-protocol-and-window-semantics",
+      "rtl-sequential-logic-discipline",
+      "rtl-serial-and-shift-semantics",
+      "rtl-truth-table-semantics",
+      "rtl-waveform-trace-semantics"
+    ]
+  }
+}
